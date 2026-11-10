@@ -1,6 +1,6 @@
-import numpy as np
-import numba
+#import numpy as np
 from math import pi
+from symulacja import symulacjaLotu
 
 # ? zagadnienei optymalizacyjne - stły ciąg vs zmienny ciąg ?
 
@@ -21,37 +21,24 @@ Aod = 1         # Pole powierzchni czołowej drona
 Aob = 1         # Pole powierzchni czołowej skrzynki
 
 S = 1           # Powierzchnia referencyjna skrzydła
-Cl = 1            # Współczynnik siły nośnej
+Cl = 1          # Współczynnik siły nośnej
 AR = 1          # Wydłużenie płata
 ef = 1          # Współczynnik wydajności rozpientości skrzydeł
 
 Cdi = Cl**2 / (pi * AR * ef) # Współczynnik oporów siły nośnej
 
-# Parametry początkowe
-t = 0
-x = 0
-v = 0
-a = 0
+# Parametry misji
+ts = 1          # Czas startowania
+te = 1          # Czas londowania
 
-dt = 1
-N = 100_000
-for n in range(N):
-    # Prędkość względna (drona do powietrza)
-    u = v - wv
+# Symulacja lotu
+tl = symulacjaLotu(wv, rho, totald,
+                   Cod, Aod, Cob, Aob, Cdi, S,
+                   Fc, md, mb)
+if tl < 0:
+    raise ValueError("Dron nie doleciał do celu w zadanej maksymalnym czasie!")
 
-    # Siły oporu (drona, szkrzynki, siły nośnej)
-    Fod = 0.5 * rho * Cod * Aod * u**2
-    Fob = 0.5 * rho * Cob * Aob * u**2
-    Fol = 0.5 * rho * Cdi * S * u**2
+# Całkowity czas
+t = ts + tl + te
 
-    # Siła wypadkowa
-    F = Fc - (Fod + Fob + Fol)
-
-    # Leapfrog
-    a = F / (md + mb)
-    v += a * dt
-    x += v * dt
-
-    if x >= totald:
-        t = dt * n
-        break
+print(f"Całkowity czas: {t}s")
