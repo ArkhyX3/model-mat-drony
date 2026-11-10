@@ -7,7 +7,6 @@ from symulacja import symulacjaLotu
 # Parametry otoczenia
 rho = 1.204     # Gęstość powietrza (0% wet 20C 1atm)
 wv = 4.16       # Prędkość wiatru m/s
-totald = 15000  # Odległość m
 
 # Parametry drona
 Fc = 1          # Siła ciągu silników drona
@@ -28,15 +27,19 @@ ef = 1          # Współczynnik wydajności rozpientości skrzydeł
 Cdi = Cl**2 / (pi * AR * ef) # Współczynnik oporów siły nośnej
 
 # Parametry misji
+totald = 15000  # Odległość m
+ta = 0          # Czas bezwzględny rozpoczęcia misji
 ts = 1          # Czas startowania
-te = 1          # Czas londowania
+te = 1          # Czas lądowania
+y = 100         # m Wysokość AGL
 
 # Symulacja lotu
-tl = symulacjaLotu(wv, rho, totald,
+tl = symulacjaLotu(wv, rho,
                    Cod, Aod, Cob, Aob, Cdi, S,
-                   Fc, md, mb)
+                   Fc, md, mb,
+                   totald, y, ta)
 if tl < 0:
-    raise ValueError("Dron nie doleciał do celu w zadanej maksymalnym czasie!")
+    raise ValueError("Dron nie doleciał do celu w zadanym maksymalnym czasie!")
 
 # Całkowity czas
 t = ts + tl + te
