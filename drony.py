@@ -9,26 +9,30 @@ maks_czas_m = 60
 droga_m = droga_km * 1000
 #wiatr
 K_W = np.array([-1.0, 0])#kierunek relatywny do drona, dla drona lecącego [1,0], wiatr [-1,0] wieje WPROST w drona
-S_W_kmh = np.array([0, 0.2, 0.4, 0.6, 1.0, 1.6, 2.6, 4.2, 6.8]) #km/h
-S_W_ms = S_W_kmh * 1000/3600 #m/s
+S_W_kmh = np.array([0, 0.2, 0.4, 0.6, 3.0, 5.0, 8, 10, 15]) #km/h
+S_W_ms = S_W_kmh / 3.6 #m/s
 V_W_ms = np.column_stack((S_W_ms * K_W[0], S_W_ms * K_W[1])) #w m/s
-print("Kierunkoy wiatr")
-print(V_W_ms)
-print(V_W_ms.size)
 #F oporu = 1/2 ro_pow * C_oporu * A_drona * V^2
 #Prędkośc 
+#T(V_a) =
 S_Dr_kmh = 100 #km/h
-S_Dr_ms = S_Dr_kmh*1000
+S_Dr_ms = S_Dr_kmh/3.6
 K_Dr = np.array([1.0, 0.0])
-V_Dr_gs = (S_Dr_ms * K_Dr) + V_W_ms
+V_Dr_gs = (S_Dr_ms * K_Dr) + V_W_ms #prędkośc rel. do ziemi
+T_All = np.zeros([9,1])
 print("Prędkośc drona wzgl ziemi")
 print(V_Dr_gs) #jest git smile
-#V_Dr_gs_skalar = np.column_stack(rzecz_predkosc_drona[0]/10 + rzecz_predkosc_drona[1]/10)
-##todo; pomęczyc Kozla jak jakie było by C dla tego drona
+for i in range(V_Dr_gs.shape[0]):
+    T_All[i] = droga_km/math.sqrt(V_Dr_gs[i, 0]*V_Dr_gs[i, 0] + V_Dr_gs[i, 1]*V_Dr_gs[i, 1]) / 3.6 * 60#Skalar prędkości / droge = czas
+    print("i = ", i, " T_All[i] = ", T_All[i])
+print("Czasy [s]: ", T_All)
+#todo; pomęczyc Kozłows. żeby wytłumaczył czy mamy jakoś specjalnie robic symulacje oporu powietrza
 
 
 
 #do zurzycia energii to będzie pozniej robione
+#do tego potrzeba minimal equipment list ale to zgaduje że to ma byc model zurzycia Bat_Sprzętu
+#do modelu zurzycia energii drona trzbea dane z drona
 lista_sprzętu: dict = {} #lista equipmentu i ile będą zużywac watogodzin (asumując że są włączone cały czas)
 Bat_Sprzętu = 2000 #Wh, asumując że lodówka/termometr etc etc będą na oddzielnym zasilaniu
 #wstępny wzór P_Zużyta [Wh] = E(V * I * t (czas lotu)) -> P_Zużyta [Wh] = E
