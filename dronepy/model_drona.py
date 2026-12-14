@@ -7,31 +7,31 @@ from symulacja import symulacjaLotu
 # Parametry otoczenia
 rho = 1.204     # Gęstość powietrza (0% wet 20C 1atm)
 wv = 4.16       # Początkowa prędkość wiatru m/s
-wind_ang = 123  # Początkowy kierunek wiatru względem drona
+wind_ang = 0   # Początkowy kierunek wiatru względem drona
 
 # Parametry drona
-Fc = 1          # Siła ciągu silników drona
+Fc = 104        # Siła ciągu silników drona
 
-md = 1          # Masa drona
-mb = 1          # Masa skrzynki
+md = 125        # Masa drona
+mb = 15         # Masa skrzynki
 
-Cod = 1         # Współczynnik oporu drona
-Cob = 1         # Współczynnik oporu skrzynki
-Aod = 1         # Pole powierzchni czołowej drona
-Aob = 1         # Pole powierzchni czołowej skrzynki
+Cod = 0.062     # Współczynnik oporu drona
+Cob = 2.1       # Współczynnik oporu skrzynki
+Aod = 1.6       # Pole powierzchni czołowej drona
+Aob = 0.2806    # Pole powierzchni czołowej skrzynki
 
-S = 1           # Powierzchnia referencyjna skrzydła
-Cl = 1          # Współczynnik siły nośnej
-AR = 1          # Wydłużenie płata
-ef = 1          # Współczynnik wydajności rozpientości skrzydeł
+S = 2.8         # Powierzchnia referencyjna skrzydła
+Cl = 0.73       # Współczynnik siły nośnej
+AR = 17.5       # Wydłużenie płata
+ef = 0.97       # Współczynnik wydajności rozpientości skrzydeł
 
 Cdi = Cl**2 / (pi * AR * ef) # Współczynnik oporów siły nośnej
 
 # Parametry misji
-totald = 15000  # Odległość m
-ts = 1          # Czas startowania
-te = 1          # Czas lądowania
-y = 100         # m Wysokość AGL
+totald = 27800  # Odległość m
+ts = 60         # Czas startowania
+te = 60         # Czas lądowania
+y = 300         # m Wysokość AGL
 
 # Symulacja lotu
 tl = symulacjaLotu(wind_ang, wv, rho,
