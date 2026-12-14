@@ -1,21 +1,24 @@
 import numba
 import numpy as np
-from wiatr import szybkoscWiatru
+from wiatr import Wind
 
 @numba.jit(cache=True)
-def symulacjaLotu(wv: np.ndarray | float, rho: float,
+def symulacjaLotu(wind_ang: float, wv: float, turbulence: float, rho: float,
                   Cod: float, Aod: float, Cob: float, Aob: float, Cdi: float, S: float,
                   Fc: float, md: float, mb: float,
-                  totald: float, y: float, ta: float,
+                  totald: float, y: float,
                   dt: float = 1, N = 100_000) -> float:
     # Parametry początkowe
     x = 0
     v = 0
     a = 0
 
+    # Inicjalizacja wiatru
+    wind = Wind(wind_ang, wv, turbulence)
+
     for n in range(N):
         # Prędkość względna (drona do powietrza)
-        u = v - szybkoscWiatru(x, y, totald, ta + n*dt, wv)
+        u = v - wind.updateWind(y)
 
         # Siły oporu (drona, szkrzynki, siły nośnej)
         Fod = 0.5 * rho * Cod * Aod * u**2
