@@ -2,12 +2,11 @@
 from math import pi
 from symulacja import symulacjaLotu
 
-# ? zagadnienei optymalizacyjne - stły ciąg vs zmienny ciąg ?
-
 # Parametry otoczenia
 rho = 1.204     # Gęstość powietrza (0% wet 20C 1atm)
 wv = 4.16       # Początkowa prędkość wiatru m/s
-wind_ang = 0   # Początkowy kierunek wiatru względem drona
+wind_ang = 0    # Początkowy kierunek wiatru względem drona
+turb = 1        # Szum wiatru
 
 # Parametry drona
 Fc = 104        # Siła ciągu silników drona
@@ -34,7 +33,7 @@ te = 60         # Czas lądowania
 y = 300         # m Wysokość AGL
 
 # Symulacja lotu
-tl = symulacjaLotu(wind_ang, wv, rho,
+tl = symulacjaLotu(wind_ang, wv, turb, rho,
                    Cod, Aod, Cob, Aob, Cdi, S,
                    Fc, md, mb,
                    totald, y)
